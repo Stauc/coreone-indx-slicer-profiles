@@ -2,6 +2,17 @@
 
 Newest first. Dates are the working dates of the session in which each change was made.
 
+## 2026-11-30 - Prusa FFF 1.0.26 / 2.5.17, PrusaSlicer 3 alpha 15
+
+* **PrusaSlicer 3 bundle 1.0.16**, regenerated from Prusa FFF 1.0.26. For the INDX: 0.4 nozzle retract 0.7 -> 0.8 mm (T1-T6), 0.6 deretract 25 -> 30 mm/s, support / raft first layer density 80 -> 90 %, `retract_lift_below` 359 -> 269 mm, PET fan max 60 -> 65 %, PLA / PET travel lift 0.8 / 1 mm, Prusament PC Blend / ASA values for 0.25 and 0.6, PC Blend CF allowed on the INDX. 1.0.26 also adds the CORE One L INDX; its tool and print presets are the same as the CORE One INDX apart from travel speed (500 vs 350 mm/s), so nothing to port. The build script now also accepts `printer.model == "COREONE_INDX"` (1.0.26 uses it instead of `printer.base_model`).
+* **Tool change (PS3 printer `Prusa CORE One INDX 8T (custom)` and the bundle):** Prusa's 1.0.26 tool change (`retract_length_toolchange > 0` instead of `!is_nil(...)`), with our TPU soak and priming heat kept.
+* **Start G-code `M109 R{probe_temp}`** (from Prusa's PrusaSlicer 2.x profiles 2.5.17: wait for the probe temperature also when the nozzle has to cool down) in the four PS2 printers, the four Orca machines and the PS3 bundle. Prusa's PS3 1.0.26 still has `M109 S`.
+* PrusaSlicer 3.0.0-alpha15 runs with the bundle and the user presets; the alpha 14 start-up crash (`HwConfig.cpp:282 suggest_name`, tool == nullptr) did not appear in the first run.
+
+## 2026-11-27 - Rainbow TPU 95A
+
+* **Rainbow TPU 95A @ Std0.4 - T6** (PS2, PS3, Orca): a noname AliExpress TPU 95A (seller: 190-230 C, 30-60 mm/s, bed room temperature-40 C; label 190-235 C, bed 0-80 C, density 1.25). Copy of the Ultrafuse TPU-95A T6 profile (cooling, 1.5 mm retract, PA 0, reduced E current) with 220 C / 225 C first layer, bed 40 C, flow 1.00 (Ultrafuse uses 1.06 from its flow test) and cap 2 mm3/s. Starting values, not tested.
+
 ## 2026-11-22 - PLA bed 60 C
 
 * **All PLA profiles: bed 60 C** (first layer and other layers). Was 55 C on the GeeeTech PLAs (Matte Grey, TriColor Silk, Water Blue, Black CF) and 50 C on the Prusament PLA ColorMix / Galaxy / Orange profiles; PS2, PS3 and Orca. The Prusament and Sunlu PLA profiles were already at 60 C; the GECO profiles stay at 0 (cold plate).

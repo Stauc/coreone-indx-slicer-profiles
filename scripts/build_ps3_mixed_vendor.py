@@ -4,7 +4,7 @@ generated from the installed Prusa profiles. Idea: ltlowe's "Multi-Size Core One
 import io,os,re,sys,json,hashlib,shutil,zipfile,yaml
 SRC,OUT,ZIP=sys.argv[1],sys.argv[2],sys.argv[3]
 WIPER=sys.argv[4] if len(sys.argv)>4 else None
-NB='INDX_MIXED'; VID='StaucINDXMixed'; REPO='stauc-indx-mixed'; VER='1.0.15'; SUF='@INDXMIX'
+NB='INDX_MIXED'; VID='StaucINDXMixed'; REPO='stauc-indx-mixed'; VER='1.0.16'; SUF='@INDXMIX'
 def rd(f): return io.open(os.path.join(SRC,f),encoding='utf-8',newline='').read().replace('\r\n','\n')
 def nid(s): return 'SXM_'+hashlib.sha1(s.encode()).hexdigest()[:20].upper()
 def unq(s):
@@ -68,7 +68,7 @@ def print_file(t):
     # default tool print for the 1.0 nozzle
     d=find(ls,r'^- condition: tool\.nozzle_diameter == 0\.8')
     e=block_end(ls,d); ls[e:e]=['- condition: tool.nozzle_diameter == 1','  id: dtp-hf10','  values:','    default_tool_print: 0.50mm Normal']
-    r=find(ls,r'^- condition: printer\.base_model == "COREONE_INDX"',find(ls,r'^match_mode: all_matches')); v=find(ls,r'^  values:',r); ls[v+1:v+1]=['    skirts: 2']
+    r=find(ls,r'^- condition: printer\.(base_)?model == "COREONE_INDX"',find(ls,r'^match_mode: all_matches'))   # Prusa FFF 1.0.26 uses printer.model; v=find(ls,r'^  values:',r); ls[v+1:v+1]=['    skirts: 2']
     return '\n'.join(ls)
 V10=[('extrusion_width','1.1'),('first_layer_extrusion_width','1.2'),('perimeter_extrusion_width','1.1'),('external_perimeter_extrusion_width','1.1'),('infill_extrusion_width','1.1'),('solid_infill_extrusion_width','1.1'),('top_infill_extrusion_width','1'),('support_material_extrusion_width','1'),
  ('perimeters','1'),('top_solid_layers','0'),('top_solid_min_thickness','0'),('bottom_solid_min_thickness','1'),('fill_density','0%'),('elefant_foot_compensation','0.3'),('gap_fill_enabled','0'),('gap_fill_speed','40'),
@@ -187,6 +187,8 @@ def printer_file(t):
     a=find(ls,r'^    start_gcode: \|'); b=a+1
     while b<len(ls) and not (code(ls[b]) and ind(ls[b])<=4): b+=1
     body=ls[a+1:b]; del ls[a:b]
+    # Prusa's PrusaSlicer 2.x profiles 2.5.17 wait for the probe temperature also when cooling down (M109 R); PS3 1.0.26 still has M109 S
+    body=[l.replace('M109 S{probe_temp}','M109 R{probe_temp}') for l in body]
     # TPU/FLEX on the first tool: hotter clean + 8 s soak before the first push (same change as the tool-change G-code; source: Kiddocteur, Prusa forum)
     i1=next(q for q,l in enumerate(body) if l.strip()=='{tc_deretract_speed = 60*10}'); assert 'filament_type[initial_tool]=="FLEX"' in body[i1-1]
     body.insert(i1+1,body[i1].replace('{tc_deretract_speed = 60*10}','{eject_temp = target_temp - 25}'))

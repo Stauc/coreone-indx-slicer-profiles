@@ -1,0 +1,71 @@
+kind: filament
+id: 9d067431-6776-47d3-b3ad-4485be94f888
+variants:
+- condition: ((printer.base_model == "INDX_MIXED") and (tool.nozzle_diameter == 0.4) and not tool.nozzle_high_flow)
+  id: YJgXyYlGSqyMhjRddPJdaQ
+  name: "Rainbow TPU 95A @INDXMIX Std0.4 - T6"
+  unconditional_inherits:
+  - SXM_2135CF01B64A96ECCA2B
+  values:
+    bed_temperature: 40
+    bridge_fan_speed: 80
+    chamber_minimal_temperature: 0
+    chamber_temperature: 30
+    cooling: 1
+    cooling_perimeter_transition_distance: 0
+    cooling_slowdown_logic: "uniform_cooling"
+    disable_fan_first_layers: 3
+    enable_dynamic_fan_speeds: 0
+    end_filament_gcode: "; Filament-specific end gcode"
+    extrusion_multiplier: 1
+    fan_always_on: 1
+    fan_below_layer_time: 30
+    filament_abrasive: 0
+    filament_colour: "#E040FB"
+    filament_cooling_final_speed: 0
+    filament_cooling_initial_speed: 0
+    filament_cooling_moves: 0
+    filament_cost: 0
+    filament_density: 1.25
+    filament_diameter: 1.75
+    filament_flush_speed: 0
+    filament_flush_volume: 0
+    filament_infill_max_crossing_speed: 0
+    filament_infill_max_speed: 0
+    filament_loading_speed: 0
+    filament_loading_speed_start: 0
+    filament_max_volumetric_speed: 2
+    filament_minimal_purge_on_wipe_tower: 15
+    filament_multitool_ramming: 1
+    filament_multitool_ramming_flow: 2
+    filament_multitool_ramming_volume: 18
+    filament_notes: "Noname \"Rainbow\" TPU 95A (AliExpress), 1.75 mm +/- 0.05, density 1.25. Seller: 190-230 C, 30-60 mm/s, bed room temperature-40 C; spool label: 190-235 C, bed 0-80 C. Based on the Ultrafuse TPU-95A T6 profile (cooling, retraction, PA 0, E current); 220 C / 225 C first layer, bed 40 C, flow 1.00 and cap 2 mm3/s are starting values, not tested."
+    filament_purge_multiplier: "100%"
+    filament_ramming_parameters: "120 100 6.6 6.8 7.2 7.6 7.9 8.2 8.7 9.4 9.9 10.0| 0.05 6.6 0.45 6.8 0.95 7.8 1.45 8.3 1.95 9.7 2.45 10 2.95 7.6 3.45 7.6 3.95 7.6 4.45 7.6 4.95 7.6"
+    retract_length: 1.5
+    filament_shrinkage_compensation_xy: "0%"
+    filament_shrinkage_compensation_z: "0%"
+    filament_soluble: 0
+    filament_spool_weight: 0
+    filament_stamping_distance: 0
+    filament_stamping_loading_speed: 0
+    filament_toolchange_delay: 0
+    filament_type: "FLEX"
+    filament_unloading_speed: 0
+    filament_unloading_speed_start: 0
+    filament_vendor: "Generic"
+    first_layer_bed_temperature: 40
+    first_layer_temperature: 225
+    full_fan_speed_layer: 0
+    max_fan_speed: 100
+    min_fan_speed: 20
+    min_print_speed: 15
+    overhang_fan_speed_0: 0
+    overhang_fan_speed_1: 0
+    overhang_fan_speed_2: 0
+    overhang_fan_speed_3: 0
+    slowdown_below_layer_time: 15
+    temperature: 220
+  features:
+    based_id: SXM_2135CF01B64A96ECCA2B
+    based_root_id: SXM_C2DA47BB7D9804FEA5E7

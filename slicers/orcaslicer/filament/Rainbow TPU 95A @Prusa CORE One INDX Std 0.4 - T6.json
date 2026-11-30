@@ -1,0 +1,98 @@
+{
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "compatible_printers": [
+        "Prusa CORE One INDX 8T HF 0.4 nozzle",
+        "Prusa CORE One INDX 8T HF 0.4 nozzle - LAN",
+        "Prusa CORE One INDX 8T HF 0.4 nozzle - Connect",
+        "Prusa CORE One INDX 8T Mixed Nozzles - LAN",
+        "Prusa CORE One INDX 8T Mixed Nozzles - Connect"
+    ],
+    "default_filament_colour": [
+        "#E040FB"
+    ],
+    "fan_cooling_layer_time": [
+        "30"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "fan_min_speed": [
+        "20"
+    ],
+    "filament_cost": [
+        "0"
+    ],
+    "filament_density": [
+        "1.25"
+    ],
+    "filament_deretraction_speed": [
+        "20"
+    ],
+    "filament_flow_ratio": [
+        "1"
+    ],
+    "filament_max_volumetric_speed": [
+        "2"
+    ],
+    "filament_notes": [
+        "Noname \"Rainbow\" TPU 95A (AliExpress), 1.75 mm +/- 0.05, density 1.25. Seller: 190-230 C, 30-60 mm/s, bed room temperature-40 C; spool label: 190-235 C, bed 0-80 C. Based on the Ultrafuse TPU-95A T6 profile (cooling, retraction, PA 0, E current); 220 C / 225 C first layer, bed 40 C, flow 1.00 and cap 2 mm3/s are starting values, not tested."
+    ],
+    "filament_retraction_length": [
+        "1.5"
+    ],
+    "filament_retraction_speed": [
+        "60"
+    ],
+    "filament_settings_id": [
+        "Rainbow TPU 95A @Prusa CORE One INDX Std 0.4 - T6"
+    ],
+    "filament_start_gcode": [
+        "M572 S0 ; Pressure advance\nM906 P2 ; set E current"
+    ],
+    "filament_type": [
+        "TPU"
+    ],
+    "filament_vendor": [
+        "Generic"
+    ],
+    "from": "User",
+    "full_fan_speed_layer": [
+        "0"
+    ],
+    "hot_plate_temp": [
+        "40"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "40"
+    ],
+    "inherits": "Generic TPU @Prusa CORE One",
+    "is_custom_defined": "0",
+    "name": "Rainbow TPU 95A @Prusa CORE One INDX Std 0.4 - T6",
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "225"
+    ],
+    "overhang_fan_speed": [
+        "80"
+    ],
+    "slow_down_for_layer_cooling": [
+        "1"
+    ],
+    "slow_down_layer_time": [
+        "15"
+    ],
+    "slow_down_min_speed": [
+        "15"
+    ],
+    "textured_plate_temp": [
+        "40"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "40"
+    ],
+    "version": "2.3.1.0"
+}
