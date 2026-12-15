@@ -46,7 +46,7 @@ scripts/                  Python used to build/audit the profiles (paths assume 
 
 ## Install
 
-Windows, with the slicer closed. Download the repository (*Code > Download ZIP*), unpack it, open PowerShell in that folder and run one of:
+With the slicer closed. Download the repository (*Code > Download ZIP*), unpack it, open PowerShell in that folder and run one of:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -PS3          # PrusaSlicer 3 alpha
@@ -54,6 +54,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -PS2          # PrusaSlic
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Orca         # OrcaSlicer filaments + processes (add -OrcaMachines for the printers)
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -All
 ```
+
+On macOS / Linux use `./install.sh` with `--ps3`, `--ps2`, `--orca` (`--orca-machines`) or `--all` (data folders under `~/Library/Application Support` on macOS, `~/.config` on Linux).
 
 The script copies the files into the slicer data folders and backs up any file it overwrites (`_backup_install_<date>` in the same folder).
 

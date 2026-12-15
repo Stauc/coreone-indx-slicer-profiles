@@ -2,6 +2,12 @@
 
 Newest first. Dates are the working dates of the session in which each change was made.
 
+## 2026-12-15 - Prusa FFF 1.0.28 / 2.5.19, macOS
+
+* **PrusaSlicer 3 bundle 1.0.17**, regenerated from Prusa FFF 1.0.28 ("Updated start g-code/toolchange gcode for INDX. Removed deprecated keys."): the restart extra after a tool change is now kept in its own variable (`e_restart_extra`) instead of being added to `e_retracted`, in the start and tool-change G-code. 1.0.28 removed the print-level `max_volumetric_speed`, so the *0.20mm White / CF / TPU* presets for the 0.4 standard nozzle no longer carry their own cap (12 / 8 / 3.5 mm3/s); the filament caps apply (T6 filaments: White PETG 11, TPU 2). Also in 1.0.27-1.0.28: Würth and 3DXTECH PEEK/PEKK filaments, tool-change retraction values for several Prusa filaments, 0.6 / 0.8 restart extra doubled, 0.10mm Fine support contact 0.20.
+* **PS3 printer `Prusa CORE One INDX 8T (custom)`** and the **four PS2 INDX printers**: same `e_restart_extra` change (from Prusa's PS2 profiles 2.5.19), with our TPU soak, priming heat and `M109 R` kept. OrcaSlicer unchanged.
+* **`install.sh`** for macOS / Linux, next to `install.ps1`.
+
 ## 2026-11-30 - Prusa FFF 1.0.26 / 2.5.17, PrusaSlicer 3 alpha 15
 
 * **PrusaSlicer 3 bundle 1.0.16**, regenerated from Prusa FFF 1.0.26. For the INDX: 0.4 nozzle retract 0.7 -> 0.8 mm (T1-T6), 0.6 deretract 25 -> 30 mm/s, support / raft first layer density 80 -> 90 %, `retract_lift_below` 359 -> 269 mm, PET fan max 60 -> 65 %, PLA / PET travel lift 0.8 / 1 mm, Prusament PC Blend / ASA values for 0.25 and 0.6, PC Blend CF allowed on the INDX. 1.0.26 also adds the CORE One L INDX; its tool and print presets are the same as the CORE One INDX apart from travel speed (500 vs 350 mm/s), so nothing to port. The build script now also accepts `printer.model == "COREONE_INDX"` (1.0.26 uses it instead of `printer.base_model`).

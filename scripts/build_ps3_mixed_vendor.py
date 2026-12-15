@@ -4,7 +4,7 @@ generated from the installed Prusa profiles. Idea: ltlowe's "Multi-Size Core One
 import io,os,re,sys,json,hashlib,shutil,zipfile,yaml
 SRC,OUT,ZIP=sys.argv[1],sys.argv[2],sys.argv[3]
 WIPER=sys.argv[4] if len(sys.argv)>4 else None
-NB='INDX_MIXED'; VID='StaucINDXMixed'; REPO='stauc-indx-mixed'; VER='1.0.16'; SUF='@INDXMIX'
+NB='INDX_MIXED'; VID='StaucINDXMixed'; REPO='stauc-indx-mixed'; VER='1.0.17'; SUF='@INDXMIX'
 def rd(f): return io.open(os.path.join(SRC,f),encoding='utf-8',newline='').read().replace('\r\n','\n')
 def nid(s): return 'SXM_'+hashlib.sha1(s.encode()).hexdigest()[:20].upper()
 def unq(s):
@@ -78,6 +78,7 @@ N10=[('extrusion_width','1.05'),('first_layer_extrusion_width','1.2'),('perimete
  ('perimeters','2'),('top_solid_min_thickness','1.2'),('bottom_solid_min_thickness','1'),('fill_density','15%'),('fill_pattern','gyroid'),('elefant_foot_compensation','0.3'),('gap_fill_enabled','1'),('gap_fill_speed','40'),
  ('small_perimeter_speed','40'),('first_layer_speed','30'),('bridge_speed','30'),('external_perimeter_acceleration','3000'),('perimeter_acceleration','3000'),('infill_acceleration','3000'),('max_print_speed','300')]
 NORM10={'0.30':(5,4,60,95,60),'0.40':(4,3,50,70,50),'0.50':(3,3,40,55,40)}  # top, bottom layers, outer wall, limit speed (30 mm3/s), top surface
+DROPPED={'max_volumetric_speed'}   # print-level cap removed in Prusa FFF 1.0.28; the filament caps apply
 def tool_file(t):
     # default infill for the whole printer: 10 % gyroid
     assert t.count('\n    fill_density: 15%\n')==1 and t.count('\n    fill_pattern: grid\n')==1
@@ -98,6 +99,7 @@ def tool_file(t):
         # named alternatives at one layer height must be unconditioned children of the layer-height node (as in Prusa's XL presets)
         k=ind(ls[i]); e=block_end(ls,i); v=dict(items_of(i)[base])
         for a,b in ov.items():
+            if a in DROPPED: continue   # removed from Prusa FFF 1.0.28 as deprecated
             assert a in known,a
             v[a]=b
         new=[' '*(k+4)+'- name: %s @COREONEINDX %s'%(name,suffix),' '*(k+6)+'id: tc-%s-%s'%(tag,name),' '*(k+6)+'values:']+[' '*(k+8)+'%s: %s'%x for x in v.items()]
