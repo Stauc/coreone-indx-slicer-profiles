@@ -4,7 +4,7 @@ generated from the installed Prusa profiles. Idea: ltlowe's "Multi-Size Core One
 import io,os,re,sys,json,hashlib,shutil,zipfile,yaml
 SRC,OUT,ZIP=sys.argv[1],sys.argv[2],sys.argv[3]
 WIPER=sys.argv[4] if len(sys.argv)>4 else None
-NB='INDX_MIXED'; VID='StaucINDXMixed'; REPO='stauc-indx-mixed'; VER='1.0.17'; SUF='@INDXMIX'
+NB='INDX_MIXED'; VID='StaucINDXMixed'; REPO='stauc-indx-mixed'; VER='1.0.18'; SUF='@INDXMIX'
 def rd(f): return io.open(os.path.join(SRC,f),encoding='utf-8',newline='').read().replace('\r\n','\n')
 def nid(s): return 'SXM_'+hashlib.sha1(s.encode()).hexdigest()[:20].upper()
 def unq(s):
@@ -58,17 +58,27 @@ def print_file(t):
         for h in H:
             if h not in have: new+=[' '*(k+2)+'- name: %smm'%h,' '*(k+4)+'id: lh-%s-%s'%(tag,h),' '*(k+4)+'values:',' '*(k+6)+'layer_height: %s'%h]
         ls[e:e]=new
-    nh=find(ls,r'^  - condition: not tool\.nozzle_high_flow')
-    fill(find(ls,r'^    - condition: tool\.nozzle_diameter == 0\.4\s*$',nh),'std04')
-    fill(find(ls,r'^    - condition: tool\.nozzle_diameter == 0\.25\s*$',nh),'n025')
-    nh=find(ls,r'^  - condition: not tool\.nozzle_high_flow')
-    ls[nh:nh]=['    - condition: tool.nozzle_diameter == 1','      id: lh-hf10-root','      variants:']
-    fill(nh,'hf10')
-    fill(find(ls,r'^    - condition: tool\.nozzle_diameter == 0\.4\s*$'),'hf04')
-    # default tool print for the 1.0 nozzle
-    d=find(ls,r'^- condition: tool\.nozzle_diameter == 0\.8')
-    e=block_end(ls,d); ls[e:e]=['- condition: tool.nozzle_diameter == 1','  id: dtp-hf10','  values:','    default_tool_print: 0.50mm Normal']
-    r=find(ls,r'^- condition: printer\.(base_)?model == "COREONE_INDX"',find(ls,r'^match_mode: all_matches'))   # Prusa FFF 1.0.26 uses printer.model; v=find(ls,r'^  values:',r); ls[v+1:v+1]=['    skirts: 2']
+    if any('any_tool(' in l for l in ls):
+        # Prusa FFF >= 1.0.29 (PrusaSlicer 3 beta1): flat any_tool(...) nodes per nozzle
+        fill(find(ls,r'^  - condition: any_tool\(not tool\.nozzle_high_flow and tool\.nozzle_diameter == 0\.4\)'),'std04')
+        fill(find(ls,r'^  - condition: any_tool\(not tool\.nozzle_high_flow and tool\.nozzle_diameter == 0\.25\)'),'n025')
+        hf4=find(ls,r'^  - condition: any_tool\(tool\.nozzle_high_flow and tool\.nozzle_diameter == 0\.4\)')
+        ls[hf4:hf4]=['  - condition: any_tool(tool.nozzle_high_flow and tool.nozzle_diameter == 1)','    id: lh-hf10-root','    variants:']
+        fill(hf4,'hf10')
+        fill(find(ls,r'^  - condition: any_tool\(tool\.nozzle_high_flow and tool\.nozzle_diameter == 0\.4\)'),'hf04')
+        d=find(ls,r'^- condition: any_tool\(tool\.nozzle_diameter == 0\.8\)')
+        e=block_end(ls,d); ls[e:e]=['- condition: any_tool(tool.nozzle_diameter == 1)','  id: dtp-hf10','  values:','    default_tool_print: 0.50mm Normal']
+    else:
+        nh=find(ls,r'^  - condition: not tool\.nozzle_high_flow')
+        fill(find(ls,r'^    - condition: tool\.nozzle_diameter == 0\.4\s*$',nh),'std04')
+        fill(find(ls,r'^    - condition: tool\.nozzle_diameter == 0\.25\s*$',nh),'n025')
+        nh=find(ls,r'^  - condition: not tool\.nozzle_high_flow')
+        ls[nh:nh]=['    - condition: tool.nozzle_diameter == 1','      id: lh-hf10-root','      variants:']
+        fill(nh,'hf10')
+        fill(find(ls,r'^    - condition: tool\.nozzle_diameter == 0\.4\s*$'),'hf04')
+        d=find(ls,r'^- condition: tool\.nozzle_diameter == 0\.8')
+        e=block_end(ls,d); ls[e:e]=['- condition: tool.nozzle_diameter == 1','  id: dtp-hf10','  values:','    default_tool_print: 0.50mm Normal']
+    r=find(ls,r'^- condition: printer\.(base_)?model == "COREONE_INDX"',find(ls,r'^match_mode: all_matches')); v=find(ls,r'^  values:',r); ls[v+1:v+1]=['    skirts: 2']   # Prusa FFF 1.0.26 uses printer.model
     return '\n'.join(ls)
 V10=[('extrusion_width','1.1'),('first_layer_extrusion_width','1.2'),('perimeter_extrusion_width','1.1'),('external_perimeter_extrusion_width','1.1'),('infill_extrusion_width','1.1'),('solid_infill_extrusion_width','1.1'),('top_infill_extrusion_width','1'),('support_material_extrusion_width','1'),
  ('perimeters','1'),('top_solid_layers','0'),('top_solid_min_thickness','0'),('bottom_solid_min_thickness','1'),('fill_density','0%'),('elefant_foot_compensation','0.3'),('gap_fill_enabled','0'),('gap_fill_speed','40'),
@@ -236,7 +246,7 @@ for f,t in txt.items():
     for d in re.split(r'(?m)^---\s*$',t):
         if re.search(r'(?m)^kind: filament\s*$',d):
             m=re.search(r'(?m)^name: (.*)$',d)
-            if m: fname[unq(m.group(1))]=unq(m.group(1))+' '+SUF
+            if m: fname[unq(m.group(1))]=unq(m.group(1))   # 1.0.18: root name kept; PS3 beta1 builds the shown name from root + variant names, a suffixed root showed as 'X @INDXMIX@INDXMIX HF0.4@INDXMIX 0.4'
 unresolved=set(); out={}
 for f,t in txt.items():
     res=[]; inh=False; kind=None

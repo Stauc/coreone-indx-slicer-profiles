@@ -2,6 +2,18 @@
 
 Newest first. Dates are the working dates of the session in which each change was made.
 
+## 2026-12-19 - PrusaSlicer 3.0.0-beta1, Prusa FFF 1.0.31
+
+* **PrusaSlicer 3 bundle 1.0.18** for PrusaSlicer 3.0.0-beta1, regenerated from Prusa FFF 1.0.31 (1.0.29-1.0.31 need beta1). The layer-height lists now use `any_tool(...)` conditions; the build script handles both layouts. Tool change from 1.0.30 (Prusa's priming fix, #53), with our TPU soak kept and our priming patch removed.
+* **Fixed: the 2-loop skirt was missing in 1.0.16 and 1.0.17** (a comment placed on the same line disabled it in the build script).
+* Filament names: the bundle no longer adds `@INDXMIX` to the base filament name. PrusaSlicer 3 beta1 builds the shown name from the base and variant names, so the suffix appeared two or three times (`Prusament PLA @INDXMIX@INDXMIX HF0.4@INDXMIX 0.4`).
+* PS3 printer `Prusa CORE One INDX 8T (custom)`: tool change from Prusa FFF 1.0.31, TPU soak kept, priming patch removed.
+
+## 2026-12-19 - Prusa FFF 2.5.20: Prusa fixes cold priming
+
+* **PS2 INDX printers:** Prusa's 2.5.20 tool change runs the full tool change (heat, purge, wipe) also while priming (`{if layer_num >= 0 or (has_single_extruder_multi_material_priming and previous_extruder >= 0)}`), which fixes prusa3d/PrusaSlicer-settings-prusa-fff#53. Our own fix (M104/M109 in the `else` branch) is removed. Prusa still advises not to use "Prime all printing extruders" on the INDX (the firmware does not handle the `M1` pause) and plans to remove the option for the INDX.
+* PrusaSlicer 3: Prusa FFF 1.0.29 needs PrusaSlicer 3.0.0-beta1, so the bundle stays on 1.0.28 (1.0.17) for alpha 15.
+
 ## 2026-12-15 - Prusa FFF 1.0.28 / 2.5.19, macOS
 
 * **PrusaSlicer 3 bundle 1.0.17**, regenerated from Prusa FFF 1.0.28 ("Updated start g-code/toolchange gcode for INDX. Removed deprecated keys."): the restart extra after a tool change is now kept in its own variable (`e_restart_extra`) instead of being added to `e_retracted`, in the start and tool-change G-code. 1.0.28 removed the print-level `max_volumetric_speed`, so the *0.20mm White / CF / TPU* presets for the 0.4 standard nozzle no longer carry their own cap (12 / 8 / 3.5 mm3/s); the filament caps apply (T6 filaments: White PETG 11, TPU 2). Also in 1.0.27-1.0.28: Würth and 3DXTECH PEEK/PEKK filaments, tool-change retraction values for several Prusa filaments, 0.6 / 0.8 restart extra doubled, 0.10mm Fine support contact 0.20.
